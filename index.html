@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ScamShield — AI-powered cyber safety assistant</title>
+  <meta
+    name="description"
+    content="Quickly check whether an SMS, WhatsApp message, link, or payment request in Nepal might be a scam."
+  />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content" data-i18n="skipToMain">Skip to message checker</a>
+
+  <!-- Security & Privacy Status Banner -->
+  <div class="stage-banner" role="status">
+    <div class="container stage-banner__inner">
+      <span class="stage-pill stage-pill--live" data-i18n="stagePill">AI ACTIVE</span>
+      <span data-i18n="stageNotice">
+        Live Gemini cyber fraud analysis enabled. Zero data storage — your messages are analyzed in memory only.
+      </span>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <!-- Inline flat SVG logo: Phoenix (protector, warm orange/gold, left) facing off against Dragon (threat, deep navy, right) inside a shield (4 colors total) -->
+        <svg
+          class="brand-logo"
+          viewBox="0 0 120 128"
+          width="64"
+          height="68"
+          role="img"
+          aria-labelledby="logo-title"
+        >
+          <title id="logo-title">ScamShield logo: a protective phoenix facing off against a dragon inside a shield</title>
+          <!-- 1. Deep Navy outer shield (#16263B) -->
+          <path
+            d="M60 4 L110 23 V60 C110 92 88 114 60 124 C32 114 10 92 10 60 V23 Z"
+            fill="#16263B"
+          />
+          <!-- 2. Warm Gold shield trim (#F4A62A) -->
+          <path
+            d="M60 11 L103 27.5 V59.5 C103 87.5 84 107 60 116.5 C36 107 17 87.5 17 59.5 V27.5 Z"
+            fill="#F4A62A"
+          />
+          <!-- 3. Soft Off-White inner shield field (#FFF8EE) -->
+          <path
+            d="M60 16 L98 30.5 V59 C98 84 81 102 60 111 C39 102 22 84 22 59 V30.5 Z"
+            fill="#FFF8EE"
+          />
+
+          <!-- PHOENIX (Left — Protector in #D95820 + #F4A62A crest/wing highlight, facing right) -->
+          <!-- Golden crown plume & inner wing glow -->
+          <path
+            d="M44 37 L34 31 L40 42 Z M28 53 C32 43 41 39 48 44 C41 49 36 56 35 65 C30 61 27 57 28 53 Z"
+            fill="#F4A62A"
+          />
+          <!-- Bold flat Phoenix body, raised protective wing, and beak facing center -->
+          <path
+            d="M58 47 L51 42 C48 40 43 41 42 45 C36 43 29 47 26 55 C31 55 35 57 38 61 C31 61 27 65 26 72 C32 71 37 73 41 77 C36 82 35 89 39 96 C41 90 45 86 50 84 C49 91 51 97 56 102 C56 93 57 83 55 73 C54 65 51 58 51 52 L58 47 Z"
+            fill="#D95820"
+          />
+          <!-- Phoenix eye -->
+          <circle cx="49.5" cy="45.5" r="2" fill="#FFF8EE" />
+
+          <!-- DRAGON (Right — Threat in #16263B, horned & angular, facing left) -->
+          <path
+            d="M62 48 L70 43 L75 33 L76 41 L84 35 L80 45 C87 44 93 49 95 57 C90 56 86 58 83 62 C90 63 94 68 94 75 C88 73 83 75 79 79 C84 85 83 93 77 99 C76 92 72 88 67 86 C68 77 69 68 72 60 L63 56 L69 52 L62 48 Z"
+            fill="#16263B"
+          />
+          <!-- Fierce slanted dragon eye -->
+          <polygon points="69,47 74,45.5 72.5,49" fill="#F4A62A" />
+        </svg>
+
+        <div class="brand-text">
+          <span class="brand-name">ScamShield</span>
+          <span class="brand-tagline" data-i18n="tagline">AI-powered cyber safety assistant</span>
+        </div>
+      </div>
+
+      <!-- Language Switch -->
+      <div class="lang-switch" role="group" aria-label="Language selection">
+        <button
+          type="button"
+          class="lang-btn is-active"
+          id="lang-en"
+          data-lang="en"
+          aria-pressed="true"
+        >
+          English
+        </button>
+        <button
+          type="button"
+          class="lang-btn"
+          id="lang-ne"
+          data-lang="ne"
+          aria-pressed="false"
+        >
+          नेपाली
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="container main-content">
+    <!-- Hero / Reassuring Intro -->
+    <section class="intro-section" aria-labelledby="hero-heading">
+      <h1 id="hero-heading" class="hero-title" data-i18n="heroTitle">
+        Not sure if a message or payment request is real? Check here before you click or pay.
+      </h1>
+      <p class="hero-subtitle" data-i18n="heroSubtitle">
+        Paste any SMS, WhatsApp, Messenger, Viber, or email message — in English, नेपाली, or Romanized Nepali — or add a screenshot.
+      </p>
+      <div id="lang-stage-note" class="info-note" hidden>
+        <strong data-i18n="neStageNoteTitle">नेपाली भाषा सहयोग:</strong>
+        <span data-i18n="neStageNoteBody">
+          तपाईंले नेपाली वा रोमनाइज्ड नेपाली (जस्तै: "tapai ko account block hunchha") मा सन्देश वा स्क्रिनसट राख्न सक्नुहुन्छ। AI ले नेपालीमै सुरक्षित सल्लाह दिनेछ।
+        </span>
+      </div>
+    </section>
+
+    <!-- Try an Example Row -->
+    <section class="examples-section" aria-labelledby="examples-heading">
+      <div class="examples-header">
+        <h2 id="examples-heading" class="section-label" data-i18n="tryExamplesHeading">
+          Try an example message:
+        </h2>
+        <span class="examples-hint" data-i18n="tryExamplesHint">
+          Tap one below to see how ScamShield explains it
+        </span>
+      </div>
+
+      <div class="examples-grid" role="group" aria-label="Sample messages">
+        <button type="button" class="example-chip" data-sample-id="scam-esewa-roman" aria-pressed="false">
+          <span class="example-chip__tag example-chip__tag--scam" data-i18n="sample1Tag">Sample Scam • Romanized Nepali</span>
+          <span class="example-chip__title" data-i18n="sample1Title">Fake eSewa account block link</span>
+        </button>
+
+        <button type="button" class="example-chip" data-sample-id="scam-ncell-prize" aria-pressed="false">
+          <span class="example-chip__tag example-chip__tag--scam" data-i18n="sample2Tag">Sample Scam • Prize Fee</span>
+          <span class="example-chip__title" data-i18n="sample2Title">Fake Ncell Rs. 2,50,000 lucky draw</span>
+        </button>
+
+        <button type="button" class="example-chip" data-sample-id="scam-overseas-job" aria-pressed="false">
+          <span class="example-chip__tag example-chip__tag--scam" data-i18n="sample3Tag">Sample Scam • Overseas Job</span>
+          <span class="example-chip__title" data-i18n="sample3Title">Urgent Dubai job asking for visa fee</span>
+        </button>
+
+        <button type="button" class="example-chip" data-sample-id="genuine-otp" aria-pressed="false">
+          <span class="example-chip__tag example-chip__tag--ok" data-i18n="sample4Tag">Genuine Example</span>
+          <span class="example-chip__title" data-i18n="sample4Title">Normal login code saying “Do not share”</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Input Card -->
+    <section class="card checker-card" aria-labelledby="message-label">
+      <form id="checker-form" novalidate>
+        <div class="field-header">
+          <label id="message-label" for="message-input" class="field-label" data-i18n="inputLabel">
+            Paste the message or link here
+          </label>
+          <button
+            type="button"
+            id="clear-text-btn"
+            class="btn-text-clear"
+            hidden
+            data-i18n="clearBtn"
+          >
+            Clear text
+          </button>
+        </div>
+
+        <textarea
+          id="message-input"
+          name="message"
+          rows="5"
+          class="message-textarea"
+          data-i18n-placeholder="inputPlaceholder"
+          placeholder="Example: 'Tapai ko account block hunchha, yo link ma click garnus...' or paste any suspicious message or website link here."
+        ></textarea>
+
+        <!-- Upload Screenshot Row -->
+        <div class="upload-area">
+          <input
+            type="file"
+            id="screenshot-input"
+            class="visually-hidden"
+            accept="image/jpeg,image/png,image/webp"
+          />
+          <label for="screenshot-input" class="btn btn-secondary upload-btn" id="upload-label">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path
+                d="M4 7C4 5.89543 4.89543 5 6 5H8.17157C8.70201 5 9.21071 4.78929 9.58579 4.41421L10.4142 3.58579C10.7893 3.21071 11.298 3 11.8284 3H12.1716C12.702 3 13.2107 3.21071 13.5858 3.58579L14.4142 4.41421C14.7893 4.78929 15.298 5 15.8284 5H18C19.1046 5 20 5.89543 20 7V18C20 19.1046 19.1046 20 18 20H6C4.89543 20 4 19.1046 4 18V7Z"
+                stroke="currentColor"
+                stroke-width="2"
+              />
+              <circle cx="12" cy="12.5" r="3.5" stroke="currentColor" stroke-width="2" />
+            </svg>
+            <span data-i18n="uploadBtn">Upload screenshot</span>
+          </label>
+          <span class="upload-helper" data-i18n="uploadHelper">
+            JPG, PNG, or WEBP (max 5 MB) — works with phone camera or gallery
+          </span>
+        </div>
+
+        <!-- Validation / Feedback Alert -->
+        <div id="input-feedback" class="input-feedback" role="alert" hidden></div>
+
+        <!-- Selected Screenshot Preview -->
+        <div id="screenshot-preview" class="screenshot-preview" hidden>
+          <img
+            id="screenshot-thumb"
+            class="screenshot-preview__img"
+            src=""
+            alt="Selected screenshot preview"
+          />
+          <div class="screenshot-preview__details">
+            <strong id="screenshot-name" class="screenshot-preview__name"></strong>
+            <span id="screenshot-size" class="screenshot-preview__meta"></span>
+            <span class="screenshot-preview__stage-note" data-i18n="screenshotStageNote">
+              Ready for AI visual scam inspection
+            </span>
+          </div>
+          <button
+            type="button"
+            id="remove-screenshot-btn"
+            class="btn btn-outline-small"
+            data-i18n="removeScreenshotBtn"
+          >
+            Remove
+          </button>
+        </div>
+
+        <!-- Privacy reassurance & Submit Button -->
+        <div class="submit-row">
+          <p class="privacy-note">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path
+                d="M12 3L19 6V11.5C19 16.2 15.9 20.3 12 21.5C8.1 20.3 5 16.2 5 11.5V6L12 3Z"
+                stroke="currentColor"
+                stroke-width="2"
+              />
+              <path
+                d="M9 12L11 14L15 10"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+            <span data-i18n="privacyNotice">Your message is analyzed and not saved.</span>
+          </p>
+
+          <button type="submit" id="check-btn" class="btn btn-primary">
+            <span data-i18n="checkBtn">Check This Message</span>
+          </button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Friendly Loading State -->
+    <section id="loading-section" class="card loading-card" aria-live="polite" hidden>
+      <div class="loading-spinner" aria-hidden="true"></div>
+      <h2 class="loading-title" data-i18n="loadingTitle">Checking carefully for scam signs…</h2>
+      <p class="loading-body" data-i18n="loadingBody">
+        Take a calm breath — pausing to check before clicking or paying is the safest habit.
+      </p>
+    </section>
+
+    <!-- Result Screen -->
+    <section id="result-section" class="result-section" aria-live="polite" tabindex="-1" hidden>
+      <!-- Result Source Badge: Live AI Analysis vs Sample Preview -->
+      <div class="demo-result-banner" id="demo-result-banner">
+        <span class="demo-result-badge" id="demo-result-badge" data-i18n="demoResultBadge">AI Analysis</span>
+        <span id="demo-result-explanation" data-i18n="demoResultExplanation">
+          Analyzed with Gemini fraud detection. No automated tool is 100% certain — verify independently.
+        </span>
+      </div>
+
+      <!-- Big Verdict Banner (Red, Amber, or Green with Icon + Words) -->
+      <div id="verdict-banner" class="verdict-banner verdict-banner--scam">
+        <div class="verdict-banner__icon" id="verdict-icon" aria-hidden="true"></div>
+        <div class="verdict-banner__content">
+          <div class="verdict-banner__top">
+            <h2 id="verdict-title" class="verdict-banner__title">Likely Scam</h2>
+            <span id="verdict-confidence" class="confidence-pill">Confidence: High</span>
+          </div>
+          <p id="verdict-summary" class="verdict-banner__summary"></p>
+        </div>
+      </div>
+
+      <!-- Red Flags / Signs We Noticed -->
+      <div class="result-block" id="red-flags-block">
+        <h3 id="red-flags-heading" class="result-heading" data-i18n="redFlagsHeading">
+          Warning signs we noticed
+        </h3>
+        <div id="red-flags-list" class="red-flags-grid"></div>
+      </div>
+
+      <!-- What to Do Now Checklist -->
+      <div class="card result-card">
+        <h3 class="result-heading" data-i18n="whatToDoHeading">What to do now</h3>
+        <p class="checklist-helper" data-i18n="checklistHelper">
+          You can tap each step below to tick it off as you go:
+        </p>
+        <ul id="what-to-do-list" class="checklist"></ul>
+      </div>
+
+      <!-- Two-column row on desktop: What NOT to do + How to verify safely -->
+      <div class="two-col-cards">
+        <div class="card result-card result-card--caution">
+          <h3 class="result-heading" data-i18n="whatNotToDoHeading">What NOT to do</h3>
+          <ul id="what-not-to-do-list" class="plain-list"></ul>
+        </div>
+
+        <div class="card result-card result-card--verify">
+          <h3 class="result-heading" data-i18n="verifySafelyHeading">How to check safely</h3>
+          <p id="verify-safely-text" class="verify-text"></p>
+        </div>
+      </div>
+
+      <!-- Share Summary & Check Another Action Row -->
+      <div class="result-actions">
+        <button type="button" id="copy-summary-btn" class="btn btn-secondary">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <rect x="9" y="9" width="11" height="11" rx="2" stroke="currentColor" stroke-width="2" />
+            <path
+              d="M5 15H4C2.89543 15 2 14.1046 2 13V4C2 2.89543 2.89543 2 4 2H13C14.1046 2 15 2.89543 15 4V5"
+              stroke="currentColor"
+              stroke-width="2"
+            />
+          </svg>
+          <span id="copy-summary-label" data-i18n="copySummaryBtn">Copy summary to share with family</span>
+        </button>
+
+        <button type="button" id="check-another-btn" class="btn btn-primary">
+          <span data-i18n="checkAnotherBtn">Check another message</span>
+        </button>
+      </div>
+      <p id="copy-feedback" class="copy-feedback" role="status" aria-live="polite" hidden></p>
+
+      <!-- Report This Scam Section (Strictly Marked Placeholders) -->
+      <div class="card report-card">
+        <h3 class="result-heading" data-i18n="reportHeading">Report this scam</h3>
+        <p class="report-intro" data-i18n="reportIntro">
+          If someone tried to trick you or if you already sent money or a secret code, contact official support right away. (Official contact details below are placeholders to be verified before launch):
+        </p>
+        <ul class="report-placeholders">
+          <li>
+            <strong data-i18n="reportPoliceLabel">Police cyber support:</strong>
+            <span class="placeholder-tag">[Nepal Police Cyber Bureau contact - to be verified]</span>
+          </li>
+          <li>
+            <strong data-i18n="reportBankLabel">Wallet or bank helpline:</strong>
+            <span class="placeholder-tag">[Bank / eSewa / Khalti hotline - to be verified]</span>
+          </li>
+          <li>
+            <strong data-i18n="reportTelecomLabel">Mobile network support:</strong>
+            <span class="placeholder-tag">[NTC / Ncell customer care - to be verified]</span>
+          </li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p data-i18n="footerDisclaimer">
+        ScamShield gives helpful safety guidance, but no automated check is 100% certain. When in doubt, pause and verify directly using your official bank or wallet app.
+      </p>
+    </div>
+  </footer>
+
+  <script src="/app.js"></script>
+</body>
+</html>

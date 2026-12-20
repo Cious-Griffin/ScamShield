@@ -1,0 +1,12 @@
+{
+  "name": "scamshield",
+  "version": "0.1.0",
+  "description": "ScamShield — AI-powered cyber safety assistant for Nepal",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

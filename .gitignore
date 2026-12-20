@@ -1,7 +1,10 @@
+# Keep secret keys out of GitHub
 .env
-*.key
+.env.*
+!.env.example
+
+# Dependencies and OS files
 node_modules/
-__pycache__/
-.venv/
-dist/
-build/
+npm-debug.log*
+.DS_Store
+Thumbs.db
